@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Asociación — NeoFútbol</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="navbar-brand">⚽ NEO<span>FÚTBOL</span></a>
+  <ul class="navbar-nav">
+    <li><a th:href="@{/}">Inicio</a></li>
+    <li><a th:href="@{/clubs}">Clubs</a></li>
+    <li><a th:href="@{/asociaciones}" class="active">Asociaciones</a></li>
+    <li><a th:href="@{/entrenadores}">Entrenadores</a></li>
+    <li><a th:href="@{/jugadores}">Jugadores</a></li>
+    <li><a th:href="@{/competiciones}">Competiciones</a></li>
+  </ul>
+</nav>
+<div class="page-wrapper">
+  <div class="form-page">
+    <div class="container">
+      <form th:action="@{/asociaciones/guardar}" th:object="${asociacion}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 th:text="${asociacion.id != null ? 'EDITAR ASOCIACIÓN' : 'NUEVA ASOCIACIÓN'}">NUEVA ASOCIACIÓN</h2>
+            <p>Datos de la federación o asociación</p>
+          </div>
+          <div class="form-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nombre *</label>
+                <input type="text" th:field="*{nombre}" placeholder="Ej: FIFA" required/>
+              </div>
+              <div class="form-group">
+                <label>País</label>
+                <input type="text" th:field="*{pais}" placeholder="Ej: Internacional"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Presidente</label>
+                <input type="text" th:field="*{presidente}" placeholder="Nombre del presidente"/>
+              </div>
+              <div class="form-group">
+                <label>Año de Fundación</label>
+                <input type="number" th:field="*{anioFundacion}" placeholder="Ej: 1904" min="1800" max="2030"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>URL Logo</label>
+              <input type="url" th:field="*{logoUrl}" placeholder="https://ejemplo.com/logo.png"/>
+            </div>
+          </div>
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary">
+              <span th:text="${asociacion.id != null ? '💾 Actualizar' : '✅ Crear Asociación'}">Guardar</span>
+            </button>
+            <a th:href="@{/asociaciones}" class="btn btn-outline">Cancelar</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">NEOFÚTBOL</span>
+        <span>Copa Futuro 2026</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeoFútbol — Copa Futuro 2026</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="/" class="navbar-brand">⚽ NEO<span>FÚTBOL</span></a>
+  <ul class="navbar-nav">
+    <li><a href="/" class="active">Inicio</a></li>
+    <li><a th:href="@{/clubs}">Clubs</a></li>
+    <li><a th:href="@{/asociaciones}">Asociaciones</a></li>
+    <li><a th:href="@{/entrenadores}">Entrenadores</a></li>
+    <li><a th:href="@{/jugadores}">Jugadores</a></li>
+    <li><a th:href="@{/competiciones}">Competiciones</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="container">
+      <div class="hero-content fade-up">
+        <p class="hero-eyebrow">Sistema de Gestión</p>
+        <h1>COPA<br/><em>FUTURO</em><br/>2026</h1>
+        <p>El torneo de fútbol más futurista está por comenzar. Gestiona clubes, jugadores, entrenadores y competiciones en tiempo real.</p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <a th:href="@{/competiciones}" class="btn btn-primary pulse">🏆 Ver Competiciones</a>
+          <a th:href="@{/clubs}" class="btn btn-outline">Explorar Clubs</a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <span class="hero-stat-num" th:text="${totalClubes}">0</span>
+            <span class="hero-stat-label">Clubs</span>
+          </div>
+          <div>
+            <span class="hero-stat-num" th:text="${totalJugadores}">0</span>
+            <span class="hero-stat-label">Jugadores</span>
+          </div>
+          <div>
+            <span class="hero-stat-num" th:text="${totalCompeticiones}">0</span>
+            <span class="hero-stat-label">Competiciones</span>
+          </div>
+          <div>
+            <span class="hero-stat-num" th:text="${totalEntrenadores}">0</span>
+            <span class="hero-stat-label">Entrenadores</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETICIONES DESTACADAS -->
+  <section class="section" th:if="${!competiciones.isEmpty()}">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">En Curso</span>
+          <h2 class="section-title">COMPETI<span>CIONES</span></h2>
+        </div>
+        <a th:href="@{/competiciones/nuevo}" class="btn btn-outline btn-sm">+ Nueva</a>
+      </div>
+
+      <div class="cards-grid">
+        <div class="competition-card fade-up-d1" th:each="c, stat : ${competiciones}" th:if="${stat.index < 6}">
+          <div class="competition-type" th:text="${c.tipo != null ? c.tipo : 'Torneo'}">Liga</div>
+          <div class="competition-name" th:text="${c.nombre}">Copa Futuro</div>
+          <div class="competition-season" th:text="${c.temporada}">2026</div>
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span class="td-badge"
+                  th:classappend="${c.estado == 'Activa' ? 'badge-active' : (c.estado == 'Finalizada' ? 'badge-finished' : 'badge-upcoming')}"
+                  th:text="${c.estado != null ? c.estado : 'Próxima'}">Activa</span>
+            <a th:href="@{/competiciones}" class="btn btn-sm btn-outline">Ver más</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULOS -->
+  <section class="section" style="background: var(--bg-secondary); border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Administración</span>
+          <h2 class="section-title">MÓ<span>DULOS</span></h2>
+        </div>
+      </div>
+      <div class="cards-grid">
+        <a th:href="@{/clubs}" style="text-decoration:none;">
+          <div class="card fade-up-d1" style="padding:2rem; cursor:pointer;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">🏟️</div>
+            <div class="card-title">Clubs</div>
+            <div class="card-meta">Gestión de equipos</div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Crea y administra clubes, estadios y plantillas.</p>
+          </div>
+        </a>
+        <a th:href="@{/jugadores}" style="text-decoration:none;">
+          <div class="card fade-up-d2" style="padding:2rem; cursor:pointer;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">⚽</div>
+            <div class="card-title">Jugadores</div>
+            <div class="card-meta">Plantillas y estadísticas</div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Registra jugadores, posiciones, goles y asistencias.</p>
+          </div>
+        </a>
+        <a th:href="@{/entrenadores}" style="text-decoration:none;">
+          <div class="card fade-up-d3" style="padding:2rem; cursor:pointer;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">🎯</div>
+            <div class="card-title">Entrenadores</div>
+            <div class="card-meta">Cuerpo técnico</div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Gestiona entrenadores y sus licencias.</p>
+          </div>
+        </a>
+        <a th:href="@{/asociaciones}" style="text-decoration:none;">
+          <div class="card fade-up-d1" style="padding:2rem; cursor:pointer;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">🌐</div>
+            <div class="card-title">Asociaciones</div>
+            <div class="card-meta">Organización por país</div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Administra las federaciones y asociaciones.</p>
+          </div>
+        </a>
+        <a th:href="@{/competiciones}" style="text-decoration:none;">
+          <div class="card fade-up-d2" style="padding:2rem; cursor:pointer;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">🏆</div>
+            <div class="card-title">Competiciones</div>
+            <div class="card-meta">Torneos y ligas</div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Organiza copas, mundiales y torneos.</p>
+          </div>
+        </a>
+        <a href="/swagger-ui.html" style="text-decoration:none;" target="_blank">
+          <div class="card fade-up-d3" style="padding:2rem; cursor:pointer;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">🔌</div>
+            <div class="card-title">API REST</div>
+            <div class="card-meta">Documentación</div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Endpoints disponibles en /api/*</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">NEOFÚTBOL</span>
+        <span>Copa Futuro 2026 · Spring Boot + MongoDB</span>
+        <span style="font-family: var(--font-mono); font-size:0.7rem;">v1.0.0</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

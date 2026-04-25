@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Entrenador — NeoFútbol</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="navbar-brand">⚽ NEO<span>FÚTBOL</span></a>
+  <ul class="navbar-nav">
+    <li><a th:href="@{/}">Inicio</a></li>
+    <li><a th:href="@{/clubs}">Clubs</a></li>
+    <li><a th:href="@{/asociaciones}">Asociaciones</a></li>
+    <li><a th:href="@{/entrenadores}" class="active">Entrenadores</a></li>
+    <li><a th:href="@{/jugadores}">Jugadores</a></li>
+    <li><a th:href="@{/competiciones}">Competiciones</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <div class="form-page">
+    <div class="container">
+      <form th:action="@{/entrenadores/guardar}" th:object="${entrenador}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 th:text="${entrenador.id != null ? 'EDITAR ENTRENADOR' : 'NUEVO ENTRENADOR'}">NUEVO ENTRENADOR</h2>
+            <p>Datos del cuerpo técnico</p>
+          </div>
+
+          <div class="form-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nombre *</label>
+                <input type="text" th:field="*{nombre}" placeholder="Nombre" required/>
+              </div>
+              <div class="form-group">
+                <label>Apellido</label>
+                <input type="text" th:field="*{apellido}" placeholder="Apellido"/>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nacionalidad</label>
+                <input type="text" th:field="*{nacionalidad}" placeholder="Ej: Argentina"/>
+              </div>
+              <div class="form-group">
+                <label>Edad</label>
+                <input type="number" th:field="*{edad}" placeholder="Ej: 45" min="20" max="90"/>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Licencia UEFA</label>
+              <select th:field="*{licencia}">
+                <option value="">— Selecciona —</option>
+                <option value="UEFA Pro">UEFA Pro</option>
+                <option value="UEFA A">UEFA A</option>
+                <option value="UEFA B">UEFA B</option>
+                <option value="UEFA C">UEFA C</option>
+                <option value="CONMEBOL Pro">CONMEBOL Pro</option>
+                <option value="Sin licencia">Sin licencia</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Club</label>
+              <select name="club.id">
+                <option value="">— Sin club —</option>
+                <option th:each="c : ${clubs}"
+                        th:value="${c.id}"
+                        th:text="${c.nombre}"
+                        th:selected="${entrenador.club != null and entrenador.club.id == c.id}">
+                  Club
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>URL Fotografía</label>
+              <input type="url" th:field="*{fotografia}" placeholder="https://ejemplo.com/foto.jpg"/>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary">
+              <span th:text="${entrenador.id != null ? '💾 Actualizar' : '✅ Crear Entrenador'}">Guardar</span>
+            </button>
+            <a th:href="@{/entrenadores}" class="btn btn-outline">Cancelar</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">NEOFÚTBOL</span>
+        <span>Copa Futuro 2026</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

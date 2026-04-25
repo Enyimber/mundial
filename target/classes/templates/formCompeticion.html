@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Competición — NeoFútbol</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="navbar-brand">⚽ NEO<span>FÚTBOL</span></a>
+  <ul class="navbar-nav">
+    <li><a th:href="@{/}">Inicio</a></li>
+    <li><a th:href="@{/clubs}">Clubs</a></li>
+    <li><a th:href="@{/asociaciones}">Asociaciones</a></li>
+    <li><a th:href="@{/entrenadores}">Entrenadores</a></li>
+    <li><a th:href="@{/jugadores}">Jugadores</a></li>
+    <li><a th:href="@{/competiciones}" class="active">Competiciones</a></li>
+  </ul>
+</nav>
+<div class="page-wrapper">
+  <div class="form-page">
+    <div class="container">
+      <form th:action="@{/competiciones/guardar}" th:object="${competicion}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 th:text="${competicion.id != null ? 'EDITAR COMPETICIÓN' : 'NUEVA COMPETICIÓN'}">NUEVA COMPETICIÓN</h2>
+            <p>Configura el torneo o campeonato</p>
+          </div>
+          <div class="form-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nombre *</label>
+                <input type="text" th:field="*{nombre}" placeholder="Ej: Copa Futuro 2026" required/>
+              </div>
+              <div class="form-group">
+                <label>Temporada</label>
+                <input type="text" th:field="*{temporada}" placeholder="Ej: 2026"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Tipo</label>
+                <select th:field="*{tipo}">
+                  <option value="">— Tipo —</option>
+                  <option value="Liga">Liga</option>
+                  <option value="Copa">Copa</option>
+                  <option value="Mundial">Mundial</option>
+                  <option value="Torneo">Torneo</option>
+                  <option value="Supercopa">Supercopa</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Estado</label>
+                <select th:field="*{estado}">
+                  <option value="">— Estado —</option>
+                  <option value="Próxima">Próxima</option>
+                  <option value="Activa">Activa</option>
+                  <option value="Finalizada">Finalizada</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Fecha de Inicio</label>
+                <input type="text" th:field="*{fechaInicio}" placeholder="Ej: 2026-06-01"/>
+              </div>
+              <div class="form-group">
+                <label>Fecha de Fin</label>
+                <input type="text" th:field="*{fechaFin}" placeholder="Ej: 2026-07-15"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Asociación Organizadora</label>
+              <select name="asociacion.id">
+                <option value="">— Sin asociación —</option>
+                <option th:each="a : ${asociaciones}"
+                        th:value="${a.id}"
+                        th:text="${a.nombre}"
+                        th:selected="${competicion.asociacion != null and competicion.asociacion.id == a.id}">
+                  Asociación
+                </option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>URL Trofeo / Logo</label>
+              <input type="url" th:field="*{trofeoUrl}" placeholder="https://ejemplo.com/trofeo.png"/>
+            </div>
+          </div>
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary">
+              <span th:text="${competicion.id != null ? '💾 Actualizar' : '✅ Crear Competición'}">Guardar</span>
+            </button>
+            <a th:href="@{/competiciones}" class="btn btn-outline">Cancelar</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">NEOFÚTBOL</span>
+        <span>Copa Futuro 2026</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

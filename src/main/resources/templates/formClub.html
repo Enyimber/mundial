@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Club — NeoFútbol</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="navbar-brand">⚽ NEO<span>FÚTBOL</span></a>
+  <ul class="navbar-nav">
+    <li><a th:href="@{/}">Inicio</a></li>
+    <li><a th:href="@{/clubs}" class="active">Clubs</a></li>
+    <li><a th:href="@{/asociaciones}">Asociaciones</a></li>
+    <li><a th:href="@{/entrenadores}">Entrenadores</a></li>
+    <li><a th:href="@{/jugadores}">Jugadores</a></li>
+    <li><a th:href="@{/competiciones}">Competiciones</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <div class="form-page">
+    <div class="container">
+      <form th:action="@{/clubs/guardar}" th:object="${club}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 th:text="${club.id != null ? 'EDITAR CLUB' : 'NUEVO CLUB'}">NUEVO CLUB</h2>
+            <p th:text="${club.id != null ? 'Modificar datos del club' : 'Registrar un nuevo club al torneo'}">Registro</p>
+          </div>
+
+          <div class="form-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre del Club *</label>
+                <input type="text" id="nombre" th:field="*{nombre}" placeholder="Ej: FC Barcelona" required/>
+              </div>
+              <div class="form-group">
+                <label for="ubicacion">Ciudad / País *</label>
+                <input type="text" id="ubicacion" th:field="*{ubicacion}" placeholder="Ej: Barcelona, España"/>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="estadio">Estadio</label>
+                <input type="text" id="estadio" th:field="*{estadio}" placeholder="Ej: Camp Nou"/>
+              </div>
+              <div class="form-group">
+                <label for="anioFundacion">Año de Fundación</label>
+                <input type="number" id="anioFundacion" th:field="*{anioFundacion}" placeholder="Ej: 1899" min="1800" max="2030"/>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="colorPrimario">Color Primario</label>
+                <input type="text" id="colorPrimario" th:field="*{colorPrimario}" placeholder="Ej: Azul y Grana"/>
+              </div>
+              <div class="form-group">
+                <label for="colorSecundario">Color Secundario</label>
+                <input type="text" id="colorSecundario" th:field="*{colorSecundario}" placeholder="Ej: Blanco"/>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="logoUrl">URL del Logo</label>
+              <input type="url" id="logoUrl" th:field="*{logoUrl}" placeholder="https://ejemplo.com/logo.png"/>
+            </div>
+
+            <div class="form-group">
+              <label for="asociacion">Asociación</label>
+              <select id="asociacion" name="asociacion.id">
+                <option value="">— Sin asociación —</option>
+                <option th:each="a : ${asociaciones}"
+                        th:value="${a.id}"
+                        th:text="${a.nombre}"
+                        th:selected="${club.asociacion != null and club.asociacion.id == a.id}">
+                  Asociación
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary">
+              <span th:text="${club.id != null ? '💾 Actualizar Club' : '✅ Crear Club'}">Guardar</span>
+            </button>
+            <a th:href="@{/clubs}" class="btn btn-outline">Cancelar</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">NEOFÚTBOL</span>
+        <span>Copa Futuro 2026</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

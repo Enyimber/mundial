@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Asociaciones — NeoFútbol</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="navbar-brand">⚽ NEO<span>FÚTBOL</span></a>
+  <ul class="navbar-nav">
+    <li><a th:href="@{/}">Inicio</a></li>
+    <li><a th:href="@{/clubs}">Clubs</a></li>
+    <li><a th:href="@{/asociaciones}" class="active">Asociaciones</a></li>
+    <li><a th:href="@{/entrenadores}">Entrenadores</a></li>
+    <li><a th:href="@{/jugadores}">Jugadores</a></li>
+    <li><a th:href="@{/competiciones}">Competiciones</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-header-inner">
+        <div>
+          <div class="page-header-sub">Federaciones y organizaciones</div>
+          <h1>ASOCI<span>ACIONES</span></h1>
+        </div>
+        <a th:href="@{/asociaciones/nuevo}" class="btn btn-primary">+ Nueva Asociación</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div th:if="${asociaciones.isEmpty()}" class="empty-state">
+        <span class="icon">🌐</span>
+        <h3>Sin asociaciones registradas</h3>
+        <p style="margin-bottom:2rem;font-size:0.9rem;">Las asociaciones agrupan clubs por país o región.</p>
+        <a th:href="@{/asociaciones/nuevo}" class="btn btn-primary">+ Crear Asociación</a>
+      </div>
+
+      <div class="table-wrapper" th:unless="${asociaciones.isEmpty()}">
+        <div class="table-header">
+          <span class="table-title">FEDERACIONES</span>
+          <a th:href="@{/api/asociaciones}" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-yellow);">GET /api/asociaciones</a>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>País</th>
+              <th>Presidente</th>
+              <th>Fundación</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="a : ${asociaciones}">
+              <td class="td-name" th:text="${a.nombre}">Nombre</td>
+              <td th:text="${a.pais != null ? a.pais : '—'}">País</td>
+              <td th:text="${a.presidente != null ? a.presidente : '—'}">Presidente</td>
+              <td class="td-number" th:text="${a.anioFundacion > 0 ? a.anioFundacion : '—'}">2000</td>
+              <td>
+                <div style="display:flex;gap:0.5rem;">
+                  <a th:href="@{/asociaciones/editar/{id}(id=${a.id})}" class="btn btn-outline btn-sm">✏️ Editar</a>
+                  <a th:href="@{/asociaciones/eliminar/{id}(id=${a.id})}" class="btn btn-danger"
+                     onclick="return confirm('¿Eliminar asociación?')">🗑</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">NEOFÚTBOL</span>
+        <span>Copa Futuro 2026</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

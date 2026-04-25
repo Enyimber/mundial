@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jugadores — NeoFútbol</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="navbar-brand">⚽ NEO<span>FÚTBOL</span></a>
+  <ul class="navbar-nav">
+    <li><a th:href="@{/}">Inicio</a></li>
+    <li><a th:href="@{/clubs}">Clubs</a></li>
+    <li><a th:href="@{/asociaciones}">Asociaciones</a></li>
+    <li><a th:href="@{/entrenadores}">Entrenadores</a></li>
+    <li><a th:href="@{/jugadores}" class="active">Jugadores</a></li>
+    <li><a th:href="@{/competiciones}">Competiciones</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-header-inner">
+        <div>
+          <div class="page-header-sub">Plantillas del torneo</div>
+          <h1>JUGA<span>DORES</span></h1>
+        </div>
+        <a th:href="@{/jugadores/nuevo}" class="btn btn-primary">+ Nuevo Jugador</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div th:if="${jugadores.isEmpty()}" class="empty-state">
+        <span class="icon">⚽</span>
+        <h3>Sin jugadores registrados</h3>
+        <p style="margin-bottom:2rem;font-size:0.9rem;">Agrega jugadores a los clubs del torneo.</p>
+        <a th:href="@{/jugadores/nuevo}" class="btn btn-primary">+ Agregar Jugador</a>
+      </div>
+
+      <div class="table-wrapper" th:unless="${jugadores.isEmpty()}">
+        <div class="table-header">
+          <span class="table-title">PLANTILLA COMPLETA</span>
+          <a th:href="@{/api/jugadores}" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-yellow);">GET /api/jugadores</a>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Jugador</th>
+              <th>Posición</th>
+              <th>Club</th>
+              <th>Nac.</th>
+              <th>Edad</th>
+              <th>Goles</th>
+              <th>Asist.</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="j : ${jugadores}">
+              <td class="td-number" th:text="${j.numero != null ? j.numero : '—'}">10</td>
+              <td class="td-name" th:text="${j.nombre + ' ' + j.apellido}">Nombre</td>
+              <td>
+                <span class="td-badge badge-upcoming" th:text="${j.posicion != null ? j.posicion : '—'}">Posición</span>
+              </td>
+              <td th:text="${j.club != null ? j.club.nombre : '—'}">Club</td>
+              <td th:text="${j.nacionalidad != null ? j.nacionalidad : '—'}">País</td>
+              <td th:text="${j.edad > 0 ? j.edad : '—'}">25</td>
+              <td class="td-number" th:text="${j.goles}">0</td>
+              <td class="td-number" th:text="${j.asistencias}">0</td>
+              <td>
+                <div style="display:flex;gap:0.5rem;">
+                  <a th:href="@{/jugadores/editar/{id}(id=${j.id})}" class="btn btn-outline btn-sm">✏️</a>
+                  <a th:href="@{/jugadores/eliminar/{id}(id=${j.id})}" class="btn btn-danger"
+                     onclick="return confirm('¿Eliminar jugador?')">🗑</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">NEOFÚTBOL</span>
+        <span>Copa Futuro 2026</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

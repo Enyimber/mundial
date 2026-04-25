@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Entrenadores — NeoFútbol</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="navbar-brand">⚽ NEO<span>FÚTBOL</span></a>
+  <ul class="navbar-nav">
+    <li><a th:href="@{/}">Inicio</a></li>
+    <li><a th:href="@{/clubs}">Clubs</a></li>
+    <li><a th:href="@{/asociaciones}">Asociaciones</a></li>
+    <li><a th:href="@{/entrenadores}" class="active">Entrenadores</a></li>
+    <li><a th:href="@{/jugadores}">Jugadores</a></li>
+    <li><a th:href="@{/competiciones}">Competiciones</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-header-inner">
+        <div>
+          <div class="page-header-sub">Cuerpo técnico</div>
+          <h1>ENTREN<span>ADORES</span></h1>
+        </div>
+        <a th:href="@{/entrenadores/nuevo}" class="btn btn-primary">+ Nuevo Entrenador</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div th:if="${entrenadores.isEmpty()}" class="empty-state">
+        <span class="icon">🎯</span>
+        <h3>Sin entrenadores registrados</h3>
+        <p style="margin-bottom:2rem;font-size:0.9rem;">Registra los entrenadores del torneo.</p>
+        <a th:href="@{/entrenadores/nuevo}" class="btn btn-primary">+ Agregar Entrenador</a>
+      </div>
+
+      <div class="cards-grid" th:unless="${entrenadores.isEmpty()}">
+        <div class="card" th:each="e : ${entrenadores}">
+          <div class="card-logo-placeholder" th:if="${e.fotografia == null or #strings.isEmpty(e.fotografia)}">🎯</div>
+          <img class="card-logo" th:if="${e.fotografia != null and !#strings.isEmpty(e.fotografia)}"
+               th:src="${e.fotografia}" th:alt="${e.nombre}" onerror="this.style.display='none'" style="object-position:top;"/>
+
+          <div class="card-body">
+            <div class="card-title" th:text="${e.nombre + ' ' + e.apellido}">Nombre</div>
+            <div class="card-meta" th:text="${e.nacionalidad != null ? e.nacionalidad : 'Sin nacionalidad'}">País</div>
+
+            <div class="card-info">
+              <div class="card-info-row" th:if="${e.licencia != null}">
+                <span class="card-info-label">Licencia</span>
+                <span class="card-info-value" th:text="${e.licencia}">UEFA Pro</span>
+              </div>
+              <div class="card-info-row" th:if="${e.edad > 0}">
+                <span class="card-info-label">Edad</span>
+                <span class="card-info-value" th:text="${e.edad + ' años'}">—</span>
+              </div>
+              <div class="card-info-row" th:if="${e.club != null}">
+                <span class="card-info-label">Club</span>
+                <span class="card-info-value" th:text="${e.club.nombre}">—</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a th:href="@{/entrenadores/editar/{id}(id=${e.id})}" class="btn btn-outline btn-sm">✏️ Editar</a>
+              <a th:href="@{/entrenadores/eliminar/{id}(id=${e.id})}" class="btn btn-danger"
+                 onclick="return confirm('¿Eliminar entrenador?')">🗑</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">NEOFÚTBOL</span>
+        <span>Copa Futuro 2026</span>
+        <a th:href="@{/api/entrenadores}" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-yellow);">GET /api/entrenadores</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

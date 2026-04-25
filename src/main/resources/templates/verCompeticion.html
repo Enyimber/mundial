@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Competiciones — NeoFútbol</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="navbar-brand">⚽ NEO<span>FÚTBOL</span></a>
+  <ul class="navbar-nav">
+    <li><a th:href="@{/}">Inicio</a></li>
+    <li><a th:href="@{/clubs}">Clubs</a></li>
+    <li><a th:href="@{/asociaciones}">Asociaciones</a></li>
+    <li><a th:href="@{/entrenadores}">Entrenadores</a></li>
+    <li><a th:href="@{/jugadores}">Jugadores</a></li>
+    <li><a th:href="@{/competiciones}" class="active">Competiciones</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-header-inner">
+        <div>
+          <div class="page-header-sub">Torneos, ligas y copas</div>
+          <h1>COMPETI<span>CIONES</span></h1>
+        </div>
+        <a th:href="@{/competiciones/nuevo}" class="btn btn-primary">+ Nueva Competición</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div th:if="${competiciones.isEmpty()}" class="empty-state">
+        <span class="icon">🏆</span>
+        <h3>Sin competiciones registradas</h3>
+        <p style="margin-bottom:2rem;font-size:0.9rem;">Crea el primer torneo o campeonato.</p>
+        <a th:href="@{/competiciones/nuevo}" class="btn btn-primary">+ Crear Competición</a>
+      </div>
+
+      <div class="cards-grid" th:unless="${competiciones.isEmpty()}">
+        <div class="competition-card" th:each="c : ${competiciones}">
+          <div class="competition-type" th:text="${c.tipo != null ? c.tipo : 'Torneo'}">Liga</div>
+          <div class="competition-name" th:text="${c.nombre}">Copa Futuro</div>
+          <div class="competition-season" th:text="'Temporada: ' + ${c.temporada != null ? c.temporada : '—'}">2026</div>
+
+          <div class="card-info" style="margin-bottom:1.5rem;">
+            <div class="card-info-row" th:if="${c.fechaInicio != null}">
+              <span class="card-info-label">Inicio</span>
+              <span class="card-info-value" th:text="${c.fechaInicio}">—</span>
+            </div>
+            <div class="card-info-row" th:if="${c.fechaFin != null}">
+              <span class="card-info-label">Fin</span>
+              <span class="card-info-value" th:text="${c.fechaFin}">—</span>
+            </div>
+            <div class="card-info-row" th:if="${c.asociacion != null}">
+              <span class="card-info-label">Organiza</span>
+              <span class="card-info-value" th:text="${c.asociacion.nombre}">—</span>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+            <span class="td-badge"
+                  th:classappend="${c.estado == 'Activa' ? 'badge-active' : (c.estado == 'Finalizada' ? 'badge-finished' : 'badge-upcoming')}"
+                  th:text="${c.estado != null ? c.estado : 'Próxima'}">Estado</span>
+            <div style="display:flex;gap:0.5rem;">
+              <a th:href="@{/competiciones/editar/{id}(id=${c.id})}" class="btn btn-outline btn-sm">✏️</a>
+              <a th:href="@{/competiciones/eliminar/{id}(id=${c.id})}" class="btn btn-danger"
+                 onclick="return confirm('¿Eliminar competición?')">🗑</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">NEOFÚTBOL</span>
+        <span>Copa Futuro 2026</span>
+        <a th:href="@{/api/competiciones}" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-yellow);">GET /api/competiciones</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

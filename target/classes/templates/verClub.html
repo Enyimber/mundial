@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clubs — NeoFútbol</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="navbar-brand">⚽ NEO<span>FÚTBOL</span></a>
+  <ul class="navbar-nav">
+    <li><a th:href="@{/}">Inicio</a></li>
+    <li><a th:href="@{/clubs}" class="active">Clubs</a></li>
+    <li><a th:href="@{/asociaciones}">Asociaciones</a></li>
+    <li><a th:href="@{/entrenadores}">Entrenadores</a></li>
+    <li><a th:href="@{/jugadores}">Jugadores</a></li>
+    <li><a th:href="@{/competiciones}">Competiciones</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-header-inner">
+        <div>
+          <div class="page-header-sub">Gestión de equipos</div>
+          <h1>CLU<span>BS</span></h1>
+        </div>
+        <a th:href="@{/clubs/nuevo}" class="btn btn-primary">+ Nuevo Club</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div th:if="${clubs.isEmpty()}" class="empty-state">
+        <span class="icon">🏟️</span>
+        <h3>Sin clubs registrados</h3>
+        <p style="margin-bottom:2rem; font-size:0.9rem;">Comienza agregando el primer club al torneo.</p>
+        <a th:href="@{/clubs/nuevo}" class="btn btn-primary">+ Crear Club</a>
+      </div>
+
+      <div class="cards-grid" th:unless="${clubs.isEmpty()}">
+        <div class="card" th:each="club : ${clubs}">
+          <div th:if="${club.logoUrl != null and !#strings.isEmpty(club.logoUrl)}">
+            <img class="card-logo" th:src="${club.logoUrl}" th:alt="${club.nombre}" onerror="this.style.display='none'"/>
+          </div>
+          <div class="card-logo-placeholder" th:unless="${club.logoUrl != null and !#strings.isEmpty(club.logoUrl)}">
+            🏟️
+          </div>
+
+          <div class="card-body">
+            <div class="card-title" th:text="${club.nombre}">Nombre Club</div>
+            <div class="card-meta" th:text="${club.ubicacion}">Ciudad</div>
+
+            <div class="card-info">
+              <div class="card-info-row" th:if="${club.estadio != null}">
+                <span class="card-info-label">Estadio</span>
+                <span class="card-info-value" th:text="${club.estadio}">—</span>
+              </div>
+              <div class="card-info-row" th:if="${club.anioFundacion > 0}">
+                <span class="card-info-label">Fundación</span>
+                <span class="card-info-value" th:text="${club.anioFundacion}">—</span>
+              </div>
+              <div class="card-info-row" th:if="${club.asociacion != null}">
+                <span class="card-info-label">Asociación</span>
+                <span class="card-info-value" th:text="${club.asociacion.nombre}">—</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a th:href="@{/clubs/editar/{id}(id=${club.id})}" class="btn btn-outline btn-sm">✏️ Editar</a>
+              <a th:href="@{/clubs/eliminar/{id}(id=${club.id})}" class="btn btn-danger"
+                 onclick="return confirm('¿Eliminar este club?')">🗑 Eliminar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">NEOFÚTBOL</span>
+        <span>Copa Futuro 2026</span>
+        <a th:href="@{/api/clubs}" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-yellow);">GET /api/clubs</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

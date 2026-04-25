@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jugador — NeoFútbol</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="navbar-brand">⚽ NEO<span>FÚTBOL</span></a>
+  <ul class="navbar-nav">
+    <li><a th:href="@{/}">Inicio</a></li>
+    <li><a th:href="@{/clubs}">Clubs</a></li>
+    <li><a th:href="@{/asociaciones}">Asociaciones</a></li>
+    <li><a th:href="@{/entrenadores}">Entrenadores</a></li>
+    <li><a th:href="@{/jugadores}" class="active">Jugadores</a></li>
+    <li><a th:href="@{/competiciones}">Competiciones</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrapper">
+  <div class="form-page">
+    <div class="container">
+      <form th:action="@{/jugadores/guardar}" th:object="${jugador}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2 th:text="${jugador.id != null ? 'EDITAR JUGADOR' : 'NUEVO JUGADOR'}">NUEVO JUGADOR</h2>
+            <p>Datos del jugador para el torneo</p>
+          </div>
+
+          <div class="form-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nombre *</label>
+                <input type="text" th:field="*{nombre}" placeholder="Nombre" required/>
+              </div>
+              <div class="form-group">
+                <label>Apellido *</label>
+                <input type="text" th:field="*{apellido}" placeholder="Apellido" required/>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Número de Camiseta</label>
+                <input type="text" th:field="*{numero}" placeholder="Ej: 10"/>
+              </div>
+              <div class="form-group">
+                <label>Posición</label>
+                <select th:field="*{posicion}">
+                  <option value="">— Selecciona —</option>
+                  <option value="Portero">Portero</option>
+                  <option value="Defensa Central">Defensa Central</option>
+                  <option value="Lateral Derecho">Lateral Derecho</option>
+                  <option value="Lateral Izquierdo">Lateral Izquierdo</option>
+                  <option value="Mediocampista Defensivo">Mediocampista Defensivo</option>
+                  <option value="Mediocampista">Mediocampista</option>
+                  <option value="Mediocampista Ofensivo">Mediocampista Ofensivo</option>
+                  <option value="Extremo Derecho">Extremo Derecho</option>
+                  <option value="Extremo Izquierdo">Extremo Izquierdo</option>
+                  <option value="Delantero Centro">Delantero Centro</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nacionalidad</label>
+                <input type="text" th:field="*{nacionalidad}" placeholder="Ej: Colombia"/>
+              </div>
+              <div class="form-group">
+                <label>Edad</label>
+                <input type="number" th:field="*{edad}" placeholder="Ej: 25" min="15" max="50"/>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Goles</label>
+                <input type="number" th:field="*{goles}" placeholder="0" min="0"/>
+              </div>
+              <div class="form-group">
+                <label>Asistencias</label>
+                <input type="number" th:field="*{asistencias}" placeholder="0" min="0"/>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Club</label>
+              <select name="club.id">
+                <option value="">— Sin club —</option>
+                <option th:each="c : ${clubs}"
+                        th:value="${c.id}"
+                        th:text="${c.nombre}"
+                        th:selected="${jugador.club != null and jugador.club.id == c.id}">
+                  Club
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>URL Fotografía</label>
+              <input type="url" th:field="*{fotografia}" placeholder="https://ejemplo.com/foto.jpg"/>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary">
+              <span th:text="${jugador.id != null ? '💾 Actualizar' : '✅ Crear Jugador'}">Guardar</span>
+            </button>
+            <a th:href="@{/jugadores}" class="btn btn-outline">Cancelar</a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">NEOFÚTBOL</span>
+        <span>Copa Futuro 2026</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
